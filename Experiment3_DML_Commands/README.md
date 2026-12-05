@@ -1,5 +1,4 @@
 # Experiment 3: DML Commands
-
 ## AIM
 To study and implement DML (Data Manipulation Language) commands.
 
@@ -46,86 +45,162 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
-<img width="1467" height="778" alt="image" src="https://github.com/user-attachments/assets/f47f4f09-3236-4aaa-a2dc-b023821038a2" />
+--
+Decrease the reorder level by 30 percent where the product name contains 'cream' and quantity in stock is higher than reorder level in the products table.
+PRODUCTS TABLE
 
+```sql
+UPDATE PRODUCTS SET
+reorder_lvl=reorder_lvl*0.7
+WHERE product_name LIKE '%cream%' AND quantity>reorder_lvl;
+```
 
 **Output:**
 
-![Output1](output.png)
+![image](https://github.com/user-attachments/assets/831656b2-aea7-4c2d-98c2-c203dd9a449e)
+
 
 **Question 2**
-<img width="1473" height="757" alt="image" src="https://github.com/user-attachments/assets/67ea4002-2839-44a8-8449-b80d1a077bdb" />
+---
+Write a SQL statement to Update the hire_date of employees in department 50 to 2024-01-24.
 
+Employees table :
+employee_id,first_name,last_name,emailphone_number,hire_date,job_id,salary,commission_pct,manager_id,department_id
+
+```sql
+UPDATE EMPLOYEES SET
+HIRE_DATE='2024-01-24'
+WHERE DEPARTMENT_ID=50;
+```
 
 **Output:**
 
-![Output2](output.png)
+![image](https://github.com/user-attachments/assets/fb327c54-215c-4e33-92f3-ea78623da544)
+
 
 **Question 3**
-<img width="1488" height="811" alt="image" src="https://github.com/user-attachments/assets/5558c1ab-a885-42ad-b46a-4947ba591b9e" />
+---
+Write a SQL query to Delete a Specific Surgery whose ID is 3 or surgeon ID is 4.
+Sample table: Surgeries
 
+```sql
+DELETE FROM surgeries WHERE
+surgery_id=3 OR surgeon_id=4;
+```
 
 **Output:**
 
-![Output3](output.png)
+![image](https://github.com/user-attachments/assets/ca68d4a4-69eb-4f8b-ae5e-704473a52ff4)
+
 
 **Question 4**
-<img width="1426" height="787" alt="image" src="https://github.com/user-attachments/assets/ef65512d-7887-47d4-845d-d5c89099a85b" />
-<img width="1440" height="503" alt="image" src="https://github.com/user-attachments/assets/31a49eb1-ffed-4b09-9459-b565a2175e38" />
+---
+Write a SQL query to Delete customers with following conditions
+'CUST_COUNTRY' is not in a list of specified countries ('UK', 'USA', 'Canada')
+'GRADE' is greater than or equal to 3
+Sample table: Customer
 
+```sql
+DELETE FROM Customer WHERE
+CUST_COUNTRY NOT IN('UK', 'USA', 'Canada') AND GRADE>=3;
+```
 
 **Output:**
 
-![Output4](output.png)
+![image](https://github.com/user-attachments/assets/9e359c5c-91ad-4a02-b4eb-0f7574001aff)
+
 
 **Question 5**
-<img width="1475" height="795" alt="image" src="https://github.com/user-attachments/assets/9a0cf3d3-425b-49b0-ba25-9b1e01862ffa" />
+---
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is not equal to 3.
+Sample table: Customer
 
+```sql
+DELETE FROM Customer
+WHERE grade!=3;
+```
 
 **Output:**
 
-![Output5](output.png)
+![image](https://github.com/user-attachments/assets/345855d7-f442-42df-8891-4c691b127ea3)
+
 
 **Question 6**
-<img width="1412" height="712" alt="image" src="https://github.com/user-attachments/assets/70763289-1ba9-42f0-bd3f-6178ca6cc608" />
+---
+Write a SQL statement to Find all those customers with all information whose names are ending with the letter 'n'.
+customer table
 
+```sql
+SELECT * FROM customer
+WHERE cust_name LIKE "%n";
+```
 
 **Output:**
 
-![Output6](output.png)
+![image](https://github.com/user-attachments/assets/31e74c5d-fa2c-495d-8a9c-9e9bde737d39)
+
 
 **Question 7**
-<img width="1386" height="412" alt="image" src="https://github.com/user-attachments/assets/9400b91d-228d-4bdc-9f74-a1bdffd83c18" />
+---
+Write a SQL statement to show all the contact_name, address, city of all customers who are from 'Germany', 'Mexico' and 'Spain' countries.
 
+customers table
+
+```sql
+SELECT ContactName,Address,City FROM customers
+WHERE Country IN('Germany','Mexico','Spain');
+```
 
 **Output:**
 
-![Output7](output.png)
+![image](https://github.com/user-attachments/assets/f4a327eb-e745-40ef-9121-8abdad0255ec)
+
 
 **Question 8**
-<img width="1431" height="430" alt="image" src="https://github.com/user-attachments/assets/fb03a7d3-56d5-478f-b36b-72a989526777" />
-<img width="957" height="222" alt="image" src="https://github.com/user-attachments/assets/97774663-fe36-41e3-acc5-4fa45646bac7" />
+---
+Write a SQL query to calculate the discount amount for each product. Return product_id, original_price, discount_percentage, and discount_amount.
+Sample table: Products
 
+```sql
+SELECT product_id,original_price,discount_percentage,
+original_price*discount_percentage AS discount_amount
+FROM Products;
+```
 
 **Output:**
 
-![Output8](output.png)
+![image](https://github.com/user-attachments/assets/ffe9394e-889e-428b-9297-bf881b0b55f4)
+
 
 **Question 9**
-<img width="1458" height="818" alt="image" src="https://github.com/user-attachments/assets/ed2e3bf3-af12-481e-bd57-98487afdf434" />
+---
+Write a SQL query to retrieve the year, month, and day from the hiredate column in the emp table.
 
+```sql
+SELECT STRFTIME('%Y',hiredate) AS Year,
+STRFTIME('%m',hiredate) AS Month,
+STRFTIME('%d',hiredate) AS Day FROM emp;
+```
 
 **Output:**
 
-![Output9](output.png)
+![image](https://github.com/user-attachments/assets/acffde14-7eb4-4527-9c56-50c7c7d3647f)
+
 
 **Question 10**
-<img width="1475" height="362" alt="image" src="https://github.com/user-attachments/assets/d6eb2bfe-fff3-4bc4-af5a-38f35d76d9fe" />
+---
+Create a report that shows the capitalized FirstName and capitalized LastName renamed as FirstName and Lastname respectively and EmployeeId from the employees table sorted by EmployeeId in descending order.
+employees table
 
+```sql
+SELECT UPPER(FirstName) AS FirstName,UPPER(LastName) AS LastName,EmployeeID FROM employees
+ORDER BY EmployeeID DESC;
+```
 
 **Output:**
 
-![Output10](output.png)
+![image](https://github.com/user-attachments/assets/0aa9423f-762a-49b0-ace8-caa5d8550296)
+
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
